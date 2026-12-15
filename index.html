@@ -103,13 +103,14 @@ tr:last-child td{border-bottom:0}
   td:nth-child(2),td:nth-child(3){grid-column:auto;font-size:.82rem}
   td:nth-child(5){grid-column:1/-1}
 }
-.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:grid;grid-template-columns:repeat(7,1fr);gap:4px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:4px}
 .tabs a{text-align:center;padding:10px 6px;border-radius:7px;color:var(--muted);text-decoration:none;font-weight:600;font-family:var(--f-display);font-size:.95rem}
 .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px}
 .tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:640px){
   .tabs{position:fixed;top:auto;bottom:0;left:0;right:0;border-radius:0;border:0;border-top:1px solid var(--line);padding:6px max(8px,env(safe-area-inset-right,0px)) calc(6px + env(safe-area-inset-bottom,0px)) max(8px,env(safe-area-inset-left,0px));box-shadow:0 -4px 16px rgba(0,0,0,.06)}
-  .tabs a{font-size:.78rem;padding:6px 4px}
+  .tabs a{font-size:.66rem;padding:6px 1px;letter-spacing:-.01em}
+  .tabs svg{width:20px;height:20px}
   .tabs a[aria-selected="true"][href]{background:transparent;color:var(--accent)}
   .wrap{padding-block:16px 110px}
 }
@@ -157,6 +158,19 @@ button.ghost{background:transparent;color:var(--accent);border:1px solid var(--a
 button.warn{background:var(--danger)}
 .outcome{font-weight:600;color:var(--accent)}
 .fs-t{font-weight:600;color:var(--accent);white-space:nowrap}
+.srcline{color:var(--muted);font-size:.76rem;margin:0}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:640px){.kv{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kv .big b{font-size:1.2rem}
+.interp{margin:0;padding-inline-start:20px;display:flex;flex-direction:column;gap:6px;font-size:.92rem}
+.interp li.bad{color:var(--danger);font-weight:600}
+.pill{display:inline-block;font-size:.72rem;padding:1px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+.ac td:first-child{font-weight:600}
+@media (max-width:640px){
+  .stack tr,tr.stack{grid-template-columns:1fr!important}
+  .stack td,tr.stack td{grid-column:1!important;grid-row:auto!important;text-align:right!important;font-size:.88rem!important}
+  td[data-l]::before{content:attr(data-l);color:var(--muted);font-weight:600}
+}
 footer{color:var(--muted);font-size:.82rem;display:flex;flex-direction:column;gap:6px}
 footer ul{margin:0;padding-inline-start:18px}
 footer a{color:var(--accent)}
@@ -171,7 +185,7 @@ footer a{color:var(--accent)}
 </div>
 <header>
   <h1>رفيق التخدير</h1>
-  <p>تطبيقك الشخصي في غرفة العمليات للبالغين. أدخل بيانات المريض مرة واحدة فتُحسب الجرعات والتقييم وبطاقات الطوارئ على وزنه.</p>
+  <p>تطبيقك الشخصي في غرفة العمليات. أدخل بيانات المريض مرة واحدة فتُحسب الجرعات والتقييم وبطاقات الطوارئ والحاسبات على وزنه، مع مرجع منشور لكل رقم. للأطفال قسم خاص.</p>
 </header>
 
 <div class="note">أداة مساعدة للقرار ولا تغني عن الحكم السريري أو بروتوكول المستشفى. راجع كل جرعة قبل الإعطاء، وعدّلها حسب العمر والحالة الدموية وأمراض الكبد والكلى والقلب.</div>
@@ -199,7 +213,9 @@ footer a{color:var(--accent)}
   <a href="#doses" role="tab" data-tab="doses"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m18 2 4 4M17 7l3-3M19 9 9 19l-4 1 1-4L16 6l3 3zM14 8l2 2M11 11l2 2"/></svg><span>الجرعات</span></a>
   <a href="#airway" role="tab" data-tab="airway"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v7M9 9c-3 0-5 3-5 7v4h3l2-5M15 9c3 0 5 3 5 7v4h-3l-2-5M12 9v6"/></svg><span>المجرى</span></a>
   <a href="#preop" role="tab" data-tab="preop"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 10h6M9 14h6M9 18h3"/></svg><span>التقييم</span></a>
-  <a href="#fasting" role="tab" data-tab="fasting"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>الصيام</span></a>
+  <a href="#fasting" role="tab" data-tab="fasting"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span>صيام وتخثر</span></a>
+  <a href="#peds" role="tab" data-tab="peds"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6" r="3"/><path d="M12 9v7M8 12h8M9 21l3-5 3 5"/></svg><span>الأطفال</span></a>
+  <a href="#calc" role="tab" data-tab="calc"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11v6M8 15h2M12 15h2M8 18h2M12 18h2"/></svg><span>حاسبات</span></a>
 </nav>
 
 <div data-view="doses" class="view">
@@ -212,6 +228,13 @@ footer a{color:var(--accent)}
 <section class="panel" aria-labelledby="nmb">
   <div class="panel-head"><h2 id="nmb">مرخيات العضلات وعكسها</h2><small>Rocuronium وSuxamethonium والسوغامادكس</small></div>
   <div class="tbl"><table><thead><tr><th>الدواء</th><th>الجرعة لكل kg</th><th>الوزن المعتمد</th><th>الجرعة المحسوبة</th><th>ملاحظات</th></tr></thead><tbody id="t-nmb"></tbody></table></div>
+</section>
+
+<p class="srcline">قبل نزع الأنبوب: تأكد كمّياً أن TOF ratio ≥ 0.9 (المراقبة الكمية مفضّلة على اللمس أو النظر). المرجع: ASA Practice Guidelines for Monitoring and Antagonism of Neuromuscular Blockade, Thilen et al., Anesthesiology 2023;138:13–41، ونشرة FDA للنيوستيغمين والسوغامادكس.</p>
+
+<section class="panel" aria-labelledby="adj">
+  <div class="panel-head"><h2 id="adj">أدوية مساندة بجرعات ثابتة للبالغين</h2><small>بلعات وريدية شائعة</small></div>
+  <div class="tbl"><table><thead><tr><th>الدواء</th><th>الجرعة</th><th>ملاحظات</th><th>المرجع</th></tr></thead><tbody id="t-adj" class="stack"></tbody></table></div>
 </section>
 
 <section class="panel" aria-labelledby="la">
@@ -298,6 +321,12 @@ footer a{color:var(--accent)}
   <div class="panel-head"><h2 id="aw-prep">قبل التحريض</h2><small>DAS 2015</small></div>
   <ul class="aw-list" id="aw-prep-list"></ul>
 </section>
+<section class="panel" aria-labelledby="mac-h">
+  <div class="panel-head"><h2 id="mac-h">MACOCHA: توقّع التنبيب الصعب في العناية المركزة والطوارئ</h2><b class="score" id="mac-out">–</b></div>
+  <div class="checks" id="mac-list"></div>
+  <p class="cmt" id="mac-txt" style="margin:0"></p>
+  <p class="srcline">De Jong A et al., Am J Respir Crit Care Med 2013;187:832–9. المجموع 0–12، ونقطة القطع 3 أو أكثر (حساسية 73%، نوعية 89% في مجموعة التحقق).</p>
+</section>
 <div class="plans" id="plans"></div>
 <p class="cmt" style="margin:0">أعلن الفشل بصوت واضح في نهاية كل خطة قبل الانتقال للتالية. الأكسجة هي الأولوية في كل مرحلة، وأكّد وضع الأنبوب بموجة ثاني أكسيد الكربون.</p>
 <button type="button" id="aw-reset" class="ghost">بدء حالة جديدة</button>
@@ -327,8 +356,97 @@ footer a{color:var(--accent)}
   </ul>
 </section>
 <section class="panel" aria-labelledby="ac-h">
-  <div class="panel-head"><h2 id="ac-h">مضادات التخثر والتخدير الناحي</h2><small>قيد المراجعة</small></div>
-  <p class="cmt" style="margin:0">لم أُضِف أوقات الإيقاف بعد لأنني لم أتمكن من فتح النص الكامل لإرشادات ASRA الطبعة الخامسة (2025)، ولن أضع أرقاماً لم أتحقق منها. سيُضاف هذا الجزء فور التحقق من المصدر.</p>
+  <div class="panel-head"><h2 id="ac-h">مضادات التخثر والتخدير المحوري والإحصار العميق</h2><small>ESAIC/ESRA 2022 مع مقارنة ASRA 2025</small></div>
+  <p class="cmt" style="margin:0">الفاصل قبل الوخز يساوي الفاصل قبل سحب القسطرة. الإحصارات العميقة (حول الفقرات، القطني الضفيري، الأعمق) تُعامل كالمحوري. الإحصارات السطحية القابلة للضغط (الفخذي، الإبطي، المأبضي) لا تحتاج فاصلاً حسب ESAIC/ESRA. التصوير بالموجات فوق الصوتية لا يغيّر الفواصل.</p>
+  <div class="tbl"><table class="ac"><thead><tr><th>الدواء والجرعة</th><th>آخر جرعة قبل الوخز أو سحب القسطرة</th><th>الجرعة التالية بعد الوخز أو السحب</th><th>ASRA 2025</th></tr></thead><tbody id="ac-rows" class="stack"></tbody></table></div>
+  <p class="cmt" id="ac-crcl" style="margin:0"></p>
+  <p class="srcline">Kietaibl S et al. Regional anaesthesia in patients on antithrombotic drugs: joint ESAIC/ESRA guidelines. Eur J Anaesthesiol 2022;39:100–132 (الجدول 3، تمت مراجعة النص الكامل). عمود ASRA من ملخصات ثانوية للطبعة الخامسة (Kopp et al., Reg Anesth Pain Med 2025) لأن النص الكامل لم يكن متاحاً لي؛ راجعه قبل الاعتماد عليه. عند الاختلاف اتبع بروتوكول مستشفاك، والأحوط عادة الفاصل الأطول.</p>
+</section>
+</div>
+
+<div data-view="peds" class="view" id="view-peds" hidden>
+<section class="panel" aria-labelledby="pd-h">
+  <div class="panel-head"><h2 id="pd-h">بيانات الطفل</h2><small>منفصلة عن بيانات البالغ أعلاه</small></div>
+  <div class="row">
+    <label for="pd-y">العمر (سنوات)<input id="pd-y" type="number" inputmode="numeric" min="0" max="15" value="4"></label>
+    <label for="pd-m">+ أشهر<input id="pd-m" type="number" inputmode="numeric" min="0" max="11" value="0"></label>
+    <label for="pd-w">الوزن المقاس (kg)<input id="pd-w" type="number" inputmode="decimal" min="0.5" max="80" step="any" placeholder="اتركه فارغاً للتقدير"></label>
+    <div class="big"><span>الوزن المستخدم</span><b id="pd-wt">–</b><small id="pd-wsrc">–</small></div>
+  </div>
+  <div class="kv">
+    <div class="big"><span>أنبوب مكفف (ID mm)</span><b id="pd-ettc">–</b><small id="pd-ettc-s">–</small></div>
+    <div class="big"><span>أنبوب غير مكفف (ID mm)</span><b id="pd-ettu">–</b><small>جهّز نصف مقاس أكبر وأصغر</small></div>
+    <div class="big"><span>عمق الأنبوب عند الشفة / الأنف</span><b id="pd-depth">–</b><small id="pd-depth-s">–</small></div>
+    <div class="big"><span>LMA (حسب الوزن)</span><b id="pd-lma">–</b><small>جدول الشركة المصنّعة لـ LMA Classic</small></div>
+    <div class="big"><span>سوائل الصيانة 4-2-1</span><b id="pd-maint">–</b><small>Holliday–Segar، سوائل متساوية التوتر</small></div>
+    <div class="big"><span>حجم الدم المقدّر</span><b id="pd-ebv">–</b><small id="pd-ebv-s">–</small></div>
+  </div>
+  <p class="srcline">تقدير الوزن APLS: أقل من سنة (0.5 × الأشهر) + 4، من 1 إلى 5 سنوات (2 × العمر) + 8، من 6 إلى 12 سنة (3 × العمر) + 7. الأفضل دائماً وزن الطفل فعلياً. الأنبوب المكفف: العمر/4 + 3.5، وغير المكفف: العمر/4 + 4، والعمق الفموي العمر/2 + 12 والأنفي العمر/2 + 15 (STRS Evelina London، Resuscitation Council UK). أكّد الوضع بالـ capnography والسماعة.</p>
+</section>
+<section class="panel" aria-labelledby="pd-em">
+  <div class="panel-head"><h2 id="pd-em">الطوارئ والإنعاش</h2><small>Resuscitation Council UK / ERC</small></div>
+  <div class="tbl"><table><thead><tr><th>الدواء</th><th>الجرعة لكل kg</th><th>الحد الأقصى</th><th>الجرعة المحسوبة</th><th>ملاحظات</th></tr></thead><tbody id="pd-emrows"></tbody></table></div>
+  <p class="cmt" id="pd-anaph" style="margin:0"></p>
+</section>
+<section class="panel" aria-labelledby="pd-an">
+  <div class="panel-head"><h2 id="pd-an">أدوية التخدير للأطفال</h2><small>مدى شائع في المراجع</small></div>
+  <div class="tbl"><table><thead><tr><th>الدواء</th><th>الجرعة لكل kg</th><th>الحد الأقصى</th><th>الجرعة المحسوبة</th><th>ملاحظات</th></tr></thead><tbody id="pd-anrows"></tbody></table></div>
+  <p class="srcline">جرعات التخدير مدى شائع من BNF for Children وSmith's Anesthesia for Infants and Children؛ الغثيان من Gan 2020؛ الباراسيتامول الوريدي من نشرة الدواء (SmPC). عدّل لحديثي الولادة والخدّج وأمراض الكبد والكلى، وتحقق من البروتوكول المحلي.</p>
+</section>
+</div>
+
+<div data-view="calc" class="view" id="view-calc" hidden>
+<section class="panel" aria-labelledby="abl-h">
+  <div class="panel-head"><h2 id="abl-h">فقد الدم المسموح</h2><small>على بيانات المريض أعلاه</small></div>
+  <div class="row">
+    <label for="abl-hi">Hb قبل العملية (g/dL)<input id="abl-hi" type="number" inputmode="decimal" step="any" value="13"></label>
+    <label for="abl-hf">Hb المستهدف (g/dL)<input id="abl-hf" type="number" inputmode="decimal" step="any" value="7"></label>
+  </div>
+  <div class="out">
+    <div class="big"><span>حجم الدم المقدّر</span><b id="abl-ebv">–</b><small id="abl-ebv-s">–</small></div>
+    <div class="big"><span>فقد الدم المسموح</span><b id="abl-out">–</b><small>EBV × (Hbi − Hbf) / متوسطهما (Gross)</small></div>
+    <div class="big"><span>عتبة النقل</span><b style="font-size:1rem">Hb 7–8 g/dL</b><small>7 لأغلب المرضى، و8 مع أمراض القلب أو جراحة العظام والقلب (AABB 2023)</small></div>
+  </div>
+  <p class="srcline">حجم الدم: 70 mL/kg للرجال و65 للنساء. عند BMI ≥ 30 تُستخدم معادلة Lemmens: 70 ÷ √(BMI/22) mL/kg × الوزن الفعلي (Obes Surg 2006;16:773–6)، لأن الدهون فقيرة بالدم. Carson JL et al. AABB International Guidelines, JAMA 2023;330:1892–1902.</p>
+</section>
+<section class="panel" aria-labelledby="vent-h">
+  <div class="panel-head"><h2 id="vent-h">التهوية الواقية للرئة</h2><small>على الطول والجنس أعلاه</small></div>
+  <div class="out">
+    <div class="big"><span>الوزن المتوقع PBW</span><b id="v-pbw">–</b><small>ARDSNet: 50 (ذكر) أو 45.5 (أنثى) + 0.91 × (الطول − 152.4)</small></div>
+    <div class="big"><span>حجم المد 6 mL/kg</span><b id="v-6">–</b><small>ARDS وما حولها</small></div>
+    <div class="big"><span>حجم المد 8 mL/kg</span><b id="v-8">–</b><small>الحد الأعلى أثناء التخدير</small></div>
+  </div>
+  <p class="srcline">أثناء العملية: 6–8 mL/kg PBW مع PEEP 5 cmH₂O على الأقل، وضغط الهضبة أقل من 30 (وفي ARDS ≤ 30). ARDSNet, NEJM 2000;342:1301–8؛ Young CC et al., Br J Anaesth 2019;123:898–913. لا تحسب حجم المد على الوزن الفعلي أبداً.</p>
+</section>
+<section class="panel" aria-labelledby="cg-h">
+  <div class="panel-head"><h2 id="cg-h">تصفية الكرياتينين (Cockcroft–Gault)</h2><small>لتعديل الجرعات وفواصل مضادات التخثر</small></div>
+  <div class="row">
+    <label for="cg-cr">الكرياتينين<input id="cg-cr" type="number" inputmode="decimal" step="any" value="90"></label>
+    <label for="cg-u">الوحدة<select id="cg-u"><option value="umol">µmol/L</option><option value="mg">mg/dL</option></select></label>
+  </div>
+  <div class="out">
+    <div class="big"><span>CrCl الموصى به</span><b id="cg-rec">–</b><small id="cg-rec-s">–</small></div>
+    <div class="big"><span>على الوزن الفعلي</span><b id="cg-tbw">–</b><small>يبالغ في التقدير عند السمنة</small></div>
+    <div class="big"><span>على الوزن المثالي</span><b id="cg-ibw">–</b><small>قد يقلل التقدير عند السمنة</small></div>
+  </div>
+  <p class="srcline">CrCl = (140 − العمر) × الوزن × (0.85 للأنثى) ÷ (72 × الكرياتينين mg/dL). الوزن: IBW لغير البدين (أو الفعلي إن كان أقل)، وABW عند BMI ≥ 30. Cockcroft & Gault, Nephron 1976؛ Winter MA et al., Pharmacotherapy 2012;32:604–12.</p>
+</section>
+<section class="panel" aria-labelledby="abg-h">
+  <div class="panel-head"><h2 id="abg-h">تحليل غازات الدم الشرياني</h2><small>خطوة بخطوة</small></div>
+  <div class="row">
+    <label for="g-ph">pH<input id="g-ph" type="number" inputmode="decimal" step="any" value="7.25"></label>
+    <label for="g-co2">PaCO₂<input id="g-co2" type="number" inputmode="decimal" step="any" value="28"></label>
+    <label for="g-u">وحدة الغازات<select id="g-u"><option value="mm">mmHg</option><option value="kpa">kPa</option></select></label>
+    <label for="g-hco3">HCO₃⁻ (mmol/L)<input id="g-hco3" type="number" inputmode="decimal" step="any" value="12"></label>
+    <label for="g-na">Na⁺<input id="g-na" type="number" inputmode="decimal" step="any" value="138"></label>
+    <label for="g-cl">Cl⁻<input id="g-cl" type="number" inputmode="decimal" step="any" value="104"></label>
+    <label for="g-alb">الألبومين (g/L)<input id="g-alb" type="number" inputmode="decimal" step="any" value="40"></label>
+    <label for="g-po2">PaO₂<input id="g-po2" type="number" inputmode="decimal" step="any" value="90"></label>
+    <label for="g-fio2">FiO₂ (%)<input id="g-fio2" type="number" inputmode="decimal" step="any" value="21"></label>
+    <label for="g-patm">الضغط الجوي (mmHg)<input id="g-patm" type="number" inputmode="decimal" step="any" value="760"></label>
+  </div>
+  <ol class="interp" id="g-out"></ol>
+  <p class="srcline">التعويض المتوقع: الحماض الأيضي PaCO₂ = 1.5 × HCO₃ + 8 ± 2 (Winter)، القلاء الأيضي PaCO₂ = 0.7 × HCO₃ + 21 ± 2، التنفسي الحاد والمزمن بقواعد Boston. فجوة الأنيونات = Na − (Cl + HCO₃) وتُصحح بـ 0.25 × (40 − الألبومين g/L)، والطبيعي نحو 12 (يختلف حسب المختبر). P/F حسب تعريف برلين لـ ARDS (مع PEEP ≥ 5). الضغط الجوي في الخرطوم نحو 725 mmHg.</p>
 </section>
 </div>
 
@@ -340,13 +458,17 @@ footer a{color:var(--accent)}
     <li>نشرة Sugammadex (Bridion): 2 و4 و16 mg/kg حسب عمق الإرخاء، على الوزن الفعلي.</li>
     <li>Devine (1974) لـ IBW، وJanmahasatian (2005) لـ LBW.</li>
     <li>ASA Physical Status Classification (2020)، وDuceppe وآخرون CCS 2017 لـ RCRI، وChung لـ STOP-BANG، وApfel (1999) للغثيان.</li>
-    <li>بطاقات الطوارئ: MHAUS، AAGBI/NAP6، ASRA 2020، Difficult Airway Society 2015، ESAIC 2023.</li>
+    <li>بطاقات الطوارئ: MHAUS (Managing an MH crisis)، AAGBI 2021/NAP6، ASRA 2020، Difficult Airway Society 2015، ESAIC 2023، European trauma bleeding guideline 2023، Resuscitation Council UK ALS 2025، NSW Health (SESLHD) magnesium sulphate protocol.</li>
     <li>الصيام: ASA Practice Guidelines for Preoperative Fasting, Anesthesiology 2017;126:376–93، وتحديث ASA 2023 (Joshi GP et al., Anesthesiology 2023;138:132–51). GLP-1: Kindel TL et al., Surg Endosc 2025;39:180–3.</li>
     <li>المجرى الهوائي: Frerk C et al. Difficult Airway Society 2015 guidelines, Br J Anaesth 2015;115:827–48 (النص الكامل). صدرت إرشادات DAS 2025 (Br J Anaesth 2026;136:283–307) بنفس الخطط A–D مع تركيز على النجاح من أول محاولة والأكسجة المستمرة؛ سيُحدَّث القسم بتفاصيلها عند مراجعة نصها الكامل.</li>
+    <li>مضادات التخثر: Kietaibl S et al., ESAIC/ESRA, Eur J Anaesthesiol 2022;39:100–132؛ ASRA 5th ed. (Kopp et al., Reg Anesth Pain Med 2025).</li>
+    <li>المرخيات وعكسها: Thilen SR et al., ASA Practice Guidelines, Anesthesiology 2023;138:13–41؛ نشرة FDA للنيوستيغمين.</li>
+    <li>الغثيان: Gan TJ et al., Fourth Consensus Guidelines for PONV, Anesth Analg 2020;131:411–48.</li>
+    <li>التوليد: WHO/FIGO/ICM consolidated PPH guidelines (أكتوبر 2025)، RANZCOG C-Obs 43 (2021)، NICE NG133، Kinsella SM et al., Anaesthesia 2018;73:71–92.</li>
+    <li>الأطفال والإنعاش: Resuscitation Council UK (2024–2025)، APLS، BNF for Children.</li>
+    <li>الحاسبات: ARDSNet 2000، Young CC et al. BJA 2019، Lemmens 2006، Carson JL et al. JAMA 2023، Cockcroft–Gault 1976، De Jong (MACOCHA) 2013.</li>
   </ul>
-  <div>الإصدار 4 (27 نوفمبر 2026): أُضيف قسم الصيام ونصائح GLP-1. القادم: أوقات إيقاف مضادات التخثر قبل التخدير الناحي.</div>
-  <ul hidden>
-  </ul>
+  <div>الإصدار 5 (15 ديسمبر 2026): مراجعة شاملة للجرعات مقابل المصادر وتصحيح فرط الحرارة الخبيث (إيقاف التبريد دون 38 °C، البول > 1 mL/kg/h، جرعة الكالسيوم بالوزن، Ryanodex)، والنيوستيغمين (0.03–0.07 mg/kg)، والأتراكوريوم، ووقاية الغثيان (Gan 2020)، وSTOP-BANG. أُضيف: قسم الأطفال، جدول مضادات التخثر، فقد الدم المسموح، التهوية الواقية، CrCl، محلل غازات الدم، MACOCHA، وبطاقات نزف الولادة والارتعاج وتوقف القلب.</div>
 </footer>
 </div>
 
@@ -371,12 +493,12 @@ const NMB=[
  {n:'Rocuronium',ar:'روكورونيوم: تحريض سريع RSI',c:'red',lo:1.2,hi:1.2,u:'mg',ob:'ibw',note:'تأكد من توفر سوغامادكس 16 mg/kg.'},
  {n:'Suxamethonium',ar:'سكسينيل كولين',c:'red',lo:1,hi:1.5,u:'mg',ob:'tbw',note:'ممنوع مع فرط البوتاسيوم، الحروق والإصابات العصبية بعد 24–48 ساعة، وتاريخ فرط الحرارة الخبيث.'},
  {n:'Cisatracurium',ar:'سيزاتراكوريوم',c:'red',lo:0.15,hi:0.2,u:'mg',ob:'ibw',note:'تحلل هوفمان: مناسب لقصور الكبد والكلى.'},
- {n:'Atracurium',ar:'أتراكوريوم',c:'red',lo:0.5,hi:0.5,u:'mg',ob:'ibw',note:'قد يحرر الهيستامين.'},
+ {n:'Atracurium',ar:'أتراكوريوم',c:'red',lo:0.4,hi:0.5,u:'mg',ob:'ibw',note:'قد يحرر الهيستامين. تحلل هوفمان.'},
  {n:'Vecuronium',ar:'فيكورونيوم',c:'red',lo:0.08,hi:0.1,u:'mg',ob:'ibw',note:''},
- {n:'Sugammadex',ar:'سوغامادكس: إرخاء متوسط',c:'red-s',lo:2,hi:2,u:'mg',ob:'tbw',note:'عند ظهور نبضتين أو أكثر في TOF.'},
+ {n:'Sugammadex',ar:'سوغامادكس: إرخاء متوسط',c:'red-s',lo:2,hi:2,u:'mg',ob:'tbw',note:'عند ظهور نبضتين أو أكثر في TOF. ASA 2023 يفضّله على النيوستيغمين في الإرخاء العميق والمتوسط والسطحي.'},
  {n:'Sugammadex',ar:'سوغامادكس: إرخاء عميق',c:'red-s',lo:4,hi:4,u:'mg',ob:'tbw',note:'عند 1–2 في عدّ ما بعد التكزز (PTC).'},
  {n:'Sugammadex',ar:'سوغامادكس: عكس فوري',c:'red-s',lo:16,hi:16,u:'mg',ob:'tbw',note:'بعد 1.2 mg/kg روكورونيوم. يعكس الأمينوستيرويدات فقط.'},
- {n:'Neostigmine',ar:'نيوستيغمين',c:'red-s',lo:0.04,hi:0.07,u:'mg',ob:'ibw',max:5,note:'بعد عودة 4 نبضات في TOF مع ارتداد. الحد الأقصى 5 mg.'},
+ {n:'Neostigmine',ar:'نيوستيغمين',c:'red-s',lo:0.03,hi:0.07,u:'mg',ob:'ibw',max:5,note:'0.03 mg/kg بعد روكورونيوم أو مع وجود نبضتين في TOF، و0.07 mg/kg للإرخاء الأعمق أو الفيكورونيوم. الحد الأقصى 0.07 mg/kg أو 5 mg أيهما أقل. ASA 2023: يُفضَّل عند الإرخاء الأدنى فقط (TOFR 0.4–0.9)، ولا يُعطى مع الإرخاء العميق.'},
  {n:'Glycopyrrolate',ar:'غليكوبيرولات مع النيوستيغمين',c:'green',special:'glyco',u:'mg',note:'0.2 mg لكل 1 mg نيوستيغمين.'}
 ];
 const LA={
@@ -386,6 +508,17 @@ const LA={
  ropi:{n:'Ropivacaine',plain:[3,225],epi:[3,225],conc:[0.2,0.375,0.5,0.75]},
  prilo:{n:'Prilocaine',plain:[6,400],epi:[8,600],conc:[0.5,1,2]}
 };
+const ADJ=()=>[
+ ['Ephedrine','إيفيدرين','violet','3–6 mg','يُكرر حسب الاستجابة. تأثير غير مباشر، ويضعف مع التكرار (tachyphylaxis).','BNF'],
+ ['Phenylephrine','فينيليفرين','violet','50–100 mcg','الخيار الأول لهبوط الضغط بعد التخدير النصفي في القيصرية، ويُفضّل كتسريب وقائي يبدأ 25–50 mcg/min.','Kinsella, Anaesthesia 2018'],
+ ['Epinephrine','أدرينالين (بلعة صغيرة)','violet','10–50 mcg','للهبوط الشديد أو التأق (50 mcg). جهّزه بتركيز 10 mcg/mL.','AAGBI 2021'],
+ ['Atropine','أتروبين','green','0.5 mg','بطء القلب: كرر حتى 3 mg كحد أقصى.','RCUK ALS'],
+ ['Glycopyrrolate','غليكوبيرولات','green','0.2–0.4 mg','أبطأ بدءاً من الأتروبين ولا يعبر الدماغ.','BNF'],
+ ['Ondansetron','أوندانسيترون','salmon','4 mg','في نهاية العملية.','Gan 2020'],
+ ['Dexamethasone','ديكساميثازون','salmon','4–8 mg','بعد التحريض. وقاية الغثيان (4–5 mg) ويُطيل التسكين بجرعة 8 mg.','Gan 2020'],
+ ['Paracetamol IV','باراسيتامول وريدي','salmon',(P.tbw>=50?'1 g':fmt(15*P.tbw,0)+' mg'),'≥ 50 kg: 1 g كل 6 ساعات (أقصى 4 g/يوم). أقل من 50 kg: 15 mg/kg (أقصى 60 mg/kg/يوم). خفّض عند أمراض الكبد وسوء التغذية.','SmPC'],
+ ['Tranexamic acid','حمض الترانيكساميك','salmon','1 g','على 10 دقائق. في النزف الرضّي خلال 3 ساعات ثم 1 g على 8 ساعات.','CRASH-2']
+];
 // conc in [unit]/mL; dose unit per kg per min or h
 const INF={
  nor:{n:'Norepinephrine',ar:'نورأدرينالين',du:'mcg',per:'min',conc:80,cu:'mcg',prep:'4 mg في 50 mL',lo:0.05,hi:0.5,dose:0.1,ob:'tbw'},
@@ -439,6 +572,10 @@ function tr(d,per,ws,res){
   return '<tr><td><div class="drug"><span class="chip '+d.c+'"></span><span class="dn">'+d.n+'<small>'+d.ar+'</small></span></div></td><td>'+per+'</td><td>'+ws+'</td><td>'+res+'</td><td class="cmt">'+d.note+'</td></tr>';
 }
 
+function adj(){
+  const L=typeof ADJ==='function'?ADJ():ADJ;
+  $('t-adj').innerHTML=L.map(a=>'<tr><td><div class="drug"><span class="chip '+a[2]+'"></span><span class="dn">'+a[0]+'<small>'+a[1]+'</small></span></div></td><td><span class="res">'+a[3]+'</span></td><td class="cmt">'+a[4]+'</td><td class="cmt">'+a[5]+'</td></tr>').join('');
+}
 function laInit(){
   $('la-drug').innerHTML=Object.keys(LA).map(k=>'<option value="'+k+'">'+LA[k].n+'</option>').join('');
   $('la-drug').value='ropi';laConc();
@@ -524,17 +661,19 @@ function preop(){
   $('rcri-out').textContent=rc+' / 6';
   $('rcri-txt').textContent='خطر الوفاة أو الاحتشاء أو توقف القلب خلال 30 يوماً نحو '+RCRI_RISK[Math.min(rc,3)]+' (Duceppe, CCS 2017).'+(rc>=1||P.age>=65?' يُنصح بقياس BNP أو NT-proBNP إن توفر، وتخطيط القلب.':'');
   const sb=SB.filter(r=>$('sb-'+r[0]).checked).length;
-  const sbr=sb<=2?'منخفض':sb<=4?'متوسط':'مرتفع';
+  const stop=['s','t','o','p'].filter(k=>$('sb-'+k).checked).length;
+  const hiAlt=stop>=2&&($('sb-g').checked||$('sb-b').checked||$('sb-n').checked);
+  const sbr=sb>=5||hiAlt?'مرتفع':sb>=3?'متوسط':'منخفض';
   $('sb-out').textContent=sb+' / 8';
-  $('sb-txt').textContent='خطر انقطاع النفس الانسدادي '+sbr+'.'+(sb>=5?' توقع صعوبة التهوية بالقناع، قلّل الأفيونات، فضّل التخدير الناحي، وراقب التشبع بعد العملية.':'');
+  $('sb-txt').textContent='خطر انقطاع النفس الانسدادي '+sbr+'.'+(hiAlt&&sb<5?' (درجتان أو أكثر من STOP مع ذكر أو BMI > 35 أو رقبة > 40 cm تعني خطراً مرتفعاً حتى لو كان المجموع 3–4.)':'')+(sbr==='مرتفع'?' توقع صعوبة التهوية بالقناع، قلّل الأفيونات، فضّل التخدير الناحي، وراقب التشبع بعد العملية.':'');
   const ap=APF.filter(r=>$('ap-'+r[0]).checked).length;
   $('apf-out').textContent=ap+' / 4';
-  $('apf-txt').textContent='الخطر المتوقع نحو '+APF_RISK[ap]+'. '+(ap<=1?'وقاية بدواء واحد أو حسب البروتوكول.':ap===2?'وقاية بدواءين (مثل ديكساميثازون 4–8 mg وأوندانسيترون 4 mg).':'وقاية بثلاثة أدوية أو أكثر، وفكّر في TIVA بالبروبوفول وتقليل الأفيونات.');
+  $('apf-txt').textContent='الخطر المتوقع نحو '+APF_RISK[ap]+'. '+(ap===0?'لا عوامل خطر: الوقاية اختيارية (توصي بعض البروتوكولات بدواء واحد).':ap<=2?'عامل أو عاملان: وقاية بدواءين (مثل ديكساميثازون 4–5 mg بعد التحريض وأوندانسيترون 4 mg في النهاية).':'أكثر من عاملين: وقاية بثلاثة أو أربعة أدوية، وفكّر في TIVA بالبروبوفول وتقليل الأفيونات.')+' (Gan, Fourth Consensus Guidelines, Anesth Analg 2020)';
   const s='Age '+P.age+' '+(P.sex==='m'?'M':'F')+', Ht '+P.h+' cm, Wt '+fmt(P.tbw,1)+' kg, BMI '+fmt(P.bmi,1)
    +'\nIBW '+fmt(P.ibw,1)+' kg, LBW '+fmt(P.lbw,1)+' kg, ABW '+fmt(P.abw,1)+' kg'
    +'\nASA '+asa
    +'\nRCRI '+rc+'/6 (30-day MACE ~'+RCRI_RISK[Math.min(rc,3)]+')'
-   +'\nSTOP-BANG '+sb+'/8 ('+(sb<=2?'low':sb<=4?'intermediate':'high')+' OSA risk)'
+   +'\nSTOP-BANG '+sb+'/8 ('+(sbr==='مرتفع'?'high':sbr==='متوسط'?'intermediate':'low')+' OSA risk)'
    +'\nApfel '+ap+'/4 (PONV ~'+APF_RISK[ap]+')'
    +'\nFunctional capacity >=4 METs: '+($('mets').checked?'yes':'no / unknown');
   $('summary').textContent=s;
@@ -545,13 +684,13 @@ function cards(){
   const t=P.tbw,l=P.obese?P.lbw:t;
   const dant=2.5*t,vials=Math.ceil(dant/20);
   const C=[
-   {h:'فرط الحرارة الخبيث',s:'MH',src:'MHAUS، AAGBI 2020',o:[
+   {h:'فرط الحرارة الخبيث',s:'MH',src:'MHAUS Managing an MH Crisis (موقع MHAUS، تمت مراجعته ديسمبر 2026)، وAAGBI MH guideline 2020',o:[
      'أوقف الغازات المخدرة والسكسينيل كولين فوراً. أعلن الأزمة واطلب صندوق MH.',
      'أكسجين 100% بتدفق عالٍ (10 L/min أو أكثر) وفرط تهوية لخفض EtCO₂. حوّل إلى TIVA بالبروبوفول.',
-     'دانترولين 2.5 mg/kg = '+D(dant,'mg',0)+' ، أي نحو '+D(vials,'قارورة',0)+' (Dantrium 20 mg، كل قارورة تُذاب في 60 mL ماء معقم). كرر 1 mg/kg كل 5–10 دقائق حتى يستقر، وقد يلزم أكثر من 10 mg/kg.',
-     'التبريد: سوائل باردة، ثلج على الإبطين والفخذين. أوقف التبريد عند 38.5 °C.',
-     'فرط البوتاسيوم: كلوريد الكالسيوم 10% بجرعة '+D(10,'mL',0)+' ، إنسولين 10 وحدات مع 50 mL دكستروز 50%. تجنّب حاصرات الكالسيوم مع الدانترولين.',
-     'أرسل غازات الدم، K، CK، الميوغلوبين، والتخثر. حافظ على البول > 2 mL/kg/h = '+D(2*t,'mL/h',0)+'.',
+     'دانترولين 2.5 mg/kg (الوزن الفعلي) = '+D(dant,'mg',0)+' بسرعة عبر وريد واسع: نحو '+D(vials,'قارورة',0)+' Dantrium/Revonto 20 mg (كل قارورة في 60 mL ماء معقم)، أو '+D(Math.ceil(dant/250),'قارورة',0)+' Ryanodex 250 mg (كل قارورة في 5 mL). كرر حتى تزول العلامات، وقد يلزم أكثر من 10 mg/kg.',
+     'التبريد إذا تجاوزت الحرارة المركزية 39 °C أو ارتفعت بسرعة: سوائل وريدية باردة، ثلج على الإبطين والفخذين والرقبة. أوقف التبريد عندما تنخفض الحرارة دون 38 °C.',
+     'فرط البوتاسيوم (K > 5.9 أو تغيرات ECG): كلوريد الكالسيوم 10 mg/kg = '+D(Math.min(10*t,2000),'mg',0)+' (الحد 2 g؛ '+fmt(Math.min(10*t,2000)/100,1)+' mL من 10%)، إنسولين 10 وحدات مع 50 mL دكستروز 50%، وبيكربونات 1–2 mEq/kg. تابع السكر كل ساعة. تجنّب حاصرات قنوات الكالسيوم.',
+     'أرسل غازات الدم، K، CK، الميوغلوبين، والتخثر. أدرّ البول لأكثر من 1 mL/kg/h = '+D(t,'mL/h',0)+'.',
      'في السودان: تأكد مسبقاً من توفر الدانترولين في المستشفى وعدد قواريره، لأن الجرعة الأولى وحدها تحتاج '+vials+' قارورة لهذا المريض.']},
    {h:'التأق (Anaphylaxis)',s:'NAP6',src:'AAGBI 2021 وNAP6',o:[
      'أوقف الدواء المشتبه (مضادات حيوية، مرخيات، كلورهيكسيدين، لاتكس). أكسجين 100%، ارفع الساقين.',
@@ -587,18 +726,42 @@ function cards(){
      'كيتامين 0.5–1 mg/kg = '+D(0.5*l,'mg',0)+' – '+D(l,'mg',0)+'.',
      'سلفات المغنيسيوم 2 g وريدي على 20 دقيقة. هيدروكورتيزون 200 mg.',
      'إذا كان شديداً: أدرينالين وريدي 10–50 mcg بجرعات متدرجة.']},
-   {h:'النزف الشديد',s:'Major haemorrhage',src:'ESAIC 2023، CRASH-2/WOMAN',o:[
+   {h:'النزف الشديد',s:'Major haemorrhage',src:'ESAIC perioperative bleeding 2023 (Kietaibl)، European trauma bleeding guideline 2023 (Rossaint)، CRASH-2',o:[
      'فعّل بروتوكول النزف الشديد، وركّب خطين وريديين واسعين، واطلب الدم فوراً.',
-     'حمض الترانيكساميك '+D(1,'g',0)+' على 10 دقائق ثم 1 g على 8 ساعات (خلال 3 ساعات من الإصابة أو الولادة).',
+     'حمض الترانيكساميك '+D(1,'g',0)+' على 10 دقائق خلال 3 ساعات من الإصابة، ثم 1 g على 8 ساعات (CRASH-2). في نزف الولادة انظر بطاقة PPH.',
      'أعطِ الدم بنسبة قريبة من 1:1:1 (كريات حمراء : بلازما : صفائح).',
      'الأهداف: الكالسيوم المتأين > 1.1 mmol/L (كلوريد الكالسيوم 10% بجرعة 10 mL)، الحرارة > 36 °C، الفيبرينوجين > 1.5–2 g/L (في الولادة > 2 g/L)، pH > 7.2.',
-     'الإصابات: خفض ضغط مقصود (انقباضي 80–90 mmHg) حتى السيطرة على النزف، ما عدا إصابات الرأس.']},
+     'الإصابات: خفض ضغط مقصود (انقباضي 80–90 mmHg) حتى السيطرة على النزف، إلا مع إصابة الدماغ فيُحافظ على MAP ≥ 80 mmHg.']},
    {h:'التخدير النصفي العالي أو الكلي',s:'High spinal',src:'OAA وDAS',o:[
      'أوقف أي حقن إضافي. طمئن المريض، وأكسجين 100%. إن كانت حاملاً: أزح الرحم لليسار.',
      'الانخفاض في الضغط: فينيليفرين '+D(100,'mcg',0)+' أو إيفيدرين '+D(6,'mg',0)+' ، وأدرينالين '+D(10,'mcg',0)+' – '+D(100,'mcg',0)+' إذا لزم.',
      'بطء القلب: أتروبين '+D(0.6,'mg',1)+' ، وكرر.',
      'ضعف التنفس أو فقدان الوعي: تنبيب بتحريض سريع مع تخدير وتهدئة حتى زوال الإحصار.',
-     'عند توقف القلب: إنعاش، وفي الحامل تُجرى الولادة القيصرية الطارئة خلال 5 دقائق.']}
+     'عند توقف القلب: إنعاش، وفي الحامل تُجرى الولادة القيصرية الطارئة خلال 5 دقائق.']},
+   {h:'نزف ما بعد الولادة',s:'PPH',src:'WHO/FIGO/ICM consolidated PPH guidelines 2025، RANZCOG C-Obs 43 (2021)، WHO TXA 2017',o:[
+     'التشخيص المبكر (WHO 2025): تحرّك عند فقد 300 mL مع أي علامة حيوية غير طبيعية، ولا تنتظر 500 mL.',
+     'حزمة MOTIVE فوراً: تدليك الرحم، مقلّصات الرحم، حمض الترانيكساميك، سوائل وريدية، فحص المهبل والجهاز التناسلي، والتصعيد إذا استمر النزف.',
+     'أوكسيتوسين '+D(5,'units',0)+' وريدي ببطء، ثم تسريب (مثلاً 40 وحدة في 500 mL على 4 ساعات).',
+     'إرغومترين 0.25 mg وريدي ببطء أو عضلي، يُكرر كل 5 دقائق حتى 1 mg. ممنوع مع ارتفاع الضغط وتسمم الحمل.',
+     'كاربوبروست '+D(0.25,'mg',2)+' عضلي كل 15 دقيقة على الأقل، حتى 2 mg (8 جرعات). حذر مع الربو.',
+     'ميزوبروستول حتى 1000 mcg شرجياً، أو 800 mcg تحت اللسان إن لم يتوفر غيره.',
+     'حمض الترانيكساميك '+D(1,'g',0)+' وريدي على 10 دقائق خلال 3 ساعات من الولادة، وتُكرر 1 g بعد 30 دقيقة إذا استمر النزف.',
+     'الفيبرينوجين: عوّضه إذا قلّ عن 2 g/L (كرايو أو مركّز الفيبرينوجين). الكالسيوم المتأين > 1.1 mmol/L. دفّئ المريضة.',
+     'إذا استمر: بالون داخل الرحم، الجراحة (B-Lynch، ربط الأوعية، استئصال الرحم)، أو الأشعة التداخلية.']},
+   {h:'تسمم الحمل والارتعاج',s:'Eclampsia',src:'NICE NG133 (2019، محدّث 2023)، OAA Quick Reference Handbook',o:[
+     'وضعية جانبية يسرى، أكسجين، وحماية المجرى الهوائي. معظم النوبات تتوقف ذاتياً، والمغنيسيوم هو العلاج الأول للنوبة ومنع تكرارها وليس البنزوديازبين.',
+     'سلفات المغنيسيوم '+D(4,'g',0)+' وريدي على 5–15 دقيقة، ثم '+D(1,'g/h',0)+' لمدة 24 ساعة.',
+     'نوبة متكررة: 2–4 g إضافية على 5–15 دقيقة.',
+     'راقب كل ساعة: المنعكسات الوترية، سرعة التنفس، البول، والتشبع. أوقف التسريب إذا غابت المنعكسات أو قلّ التنفس عن 10/دقيقة، وقِس مستوى المغنيسيوم (العلاجي 1.5–3.5 mmol/L). خفّف أو أوقف مع قلة البول أو القصور الكلوي.',
+     'السمية: غلوكونات الكالسيوم 10% '+D(10,'mL',0)+' (1 g) وريدي على 10 دقائق.',
+     'الضغط الشديد (≥ 160/110): لابيتالول وريدي أو فموي، نيفيديبين فموي، أو هيدرالازين وريدي حسب البروتوكول.',
+     'التخدير: الإحصار العصبي المحوري مفضّل إذا كانت الصفائح والتخثر مقبولة. عند التخدير العام: خفّف استجابة التنبيب (مثلاً ريميفنتانيل أو مغنيسيوم)، وتوقّع وذمة المجرى الهوائي. المغنيسيوم يطيل مفعول المرخيات غير المزيلة للاستقطاب.']},
+   {h:'توقف القلب أثناء التخدير',s:'Cardiac arrest',src:'Resuscitation Council UK ALS 2025، ERC 2025، AAGBI QRH',o:[
+     'أعلن التوقف، ابدأ الضغطات 100–120/دقيقة بعمق 5–6 cm، أكسجين 100%، وأوقف المواد المخدرة.',
+     'إيقاع غير قابل للصدمة: أدرينالين '+D(1,'mg',0)+' فوراً ثم كل 3–5 دقائق.',
+     'إيقاع قابل للصدمة: صدمة فوراً، والأدرينالين 1 mg والأميودارون '+D(300,'mg',0)+' بعد الصدمة الثالثة، ثم أميودارون 150 mg بعد الخامسة.',
+     'أسباب خاصة بالتخدير: نقص الأكسجة أو خطأ الأنبوب، التأق، تسمم المخدر الموضعي (أعطِ مستحلب الدهون)، التخدير النصفي العالي، الضغط الزفيري الذاتي (افصل الدائرة)، الاسترواح التوتري، النزف، الانصمام، فرط البوتاسيوم.',
+     'تابع EtCO₂: ارتفاعه المفاجئ يدل على عودة الدوران. في الحامل: أزح الرحم يدوياً وجهّز القيصرية الطارئة.']}
   ];
   const open=[...document.querySelectorAll('details.card[open]')].map(d=>d.dataset.k);
   $('cards').innerHTML=C.map((c,i)=>'<details class="card" data-k="'+i+'"'+(open.includes(String(i))?' open':'')+'><summary><span>'+c.h+'</span><small dir="ltr">'+c.s+'</small></summary><ol>'+c.o.map(x=>'<li>'+x+'</li>').join('')+'</ol><div class="src">المرجع: '+c.src+'</div></details>').join('');
@@ -637,6 +800,16 @@ function awPrep(){
    'إذا كان السوغامادكس جزءاً من خطة الفشل: جهّز الجرعة الكاملة 16 mg/kg = <span class="dose">'+fmt(16*t,0)+' mg</span> فوراً. وهو لا يضمن مجرى هوائياً سالكاً.',
    'جهّز الفيديو لارنغوسكوب، البوجي، جهاز SAD من الجيل الثاني، ومجموعة فتح الرقبة (مشرط رقم 10، بوجي، أنبوب 6.0 مكفف).'
   ].map(x=>'<li>'+x+'</li>').join('');
+}
+const MAC=[['Mallampati III أو IV',5],['انقطاع النفس الانسدادي أثناء النوم',2],['محدودية حركة الفقرات الرقبية',1],['فتحة الفم أقل من 3 cm',1],['غيبوبة',1],['نقص أكسجة شديد (SpO₂ < 80%)',1],['المُنبِّب ليس طبيب تخدير',1]];
+function macInit(){
+  $('mac-list').innerHTML=MAC.map((m,i)=>'<label class="chk"><input type="checkbox" id="mac-'+i+'">'+m[0]+' <small class="cmt">('+m[1]+')</small></label>').join('');
+  $('mac-list').addEventListener('input',mac);mac();
+}
+function mac(){
+  const sc=MAC.reduce((a,m,i)=>a+($('mac-'+i).checked?m[1]:0),0);
+  $('mac-out').textContent=sc+' / 12';
+  $('mac-txt').textContent=sc>=3?'خطر مرتفع للتنبيب الصعب: أكسجة مسبقة مثلى (NIV أو HFNO)، فيديو لارنغوسكوب وبوجي جاهزان، أخبر الأكثر خبرة، وجهّز الخطط B–D.':'خطر منخفض، لكن جهّز خطة المجرى الهوائي الصعب دائماً.';
 }
 function awRender(){
   const order=['A','B','C','D'],cur=order.indexOf(AW.plan);
@@ -686,16 +859,148 @@ function fasting(){
   $('fs-rows').innerHTML=FAST.map(r=>{const x=new Date(t.getTime()-r[1]*3600e3);
     return '<tr><td>'+r[0]+'</td><td>'+(r[2]||r[1]+' ساعات').replace('2 ساعات','ساعتان')+'</td><td class="fs-t">'+f(x)+'</td></tr>';}).join('');
 }
+// ---------- Anticoagulants & neuraxial (ESAIC/ESRA 2022, ASRA 2025) ----------
+const AC=[
+ ['هيبارين غير مجزأ وقائي (≤ 200 IU/kg/يوم تحت الجلد)','4 ساعات','حسب جدول الوقاية','5000 وحدة ×2–3 يومياً: 4–6 ساعات. 7500–10,000 ×2: 12 ساعة. أكثر من ذلك: 24 ساعة'],
+ ['هيبارين غير مجزأ علاجي','نحو 6 ساعات وريدي، 12 ساعة تحت الجلد، مع aPTT أو ACT طبيعي','حسب جدول العلاج','—'],
+ ['هيبارين منخفض الوزن وقائي (إينوكسابارين 40 mg يومياً)','12 ساعة (24 ساعة إذا CrCl < 30)','حسب جدول الوقاية','12 ساعة. القسطرة مسموحة مع الجرعة اليومية الواحدة، والجرعة التالية بعد 4 ساعات على الأقل من سحبها'],
+ ['هيبارين منخفض الوزن علاجي (إينوكسابارين 1 mg/kg ×2 أو 1.5 mg/kg يومياً)','24 ساعة (48 ساعة إذا CrCl < 30) أو anti-Xa ≤ 0.1 IU/mL','حسب جدول العلاج. لا يُعطى والقسطرة في مكانها','24 ساعة'],
+ ['فوندابارينوكس 2.5 mg','36 ساعة (72 ساعة إذا CrCl < 50)','حسب جدول الوقاية','—'],
+ ['وارفارين','5 أيام مع INR طبيعي','—','5 أيام مع INR طبيعي. اسحب القسطرة عندما INR < 1.5'],
+ ['ريفاروكسابان أو إيدوكسابان وقائي','24 ساعة (30 ساعة إذا CrCl < 30)','حسب جدول الوقاية بعد العملية','ريفاروكسابان 24 ساعة، والجرعة التالية بعد 6 ساعات على الأقل'],
+ ['أبيكسابان وقائي (2.5 mg ×2)','36 ساعة','حسب جدول الوقاية بعد العملية','36 ساعة، والجرعة التالية بعد 6 ساعات على الأقل'],
+ ['ريفاروكسابان، أبيكسابان، إيدوكسابان علاجي','72 ساعة (إذا CrCl < 30: مستوى الدواء < 30 ng/mL)','نحو 24 ساعة','72 ساعة، والجرعة التالية بعد 24 ساعة على الأقل'],
+ ['دابيغاتران وقائي','48 ساعة','حسب جدول الوقاية بعد العملية','48 ساعة'],
+ ['دابيغاتران علاجي','72 ساعة (إذا CrCl < 50: مستوى < 30 ng/mL أو thrombin time طبيعي)','نحو 24 ساعة','72 ساعة إذا CrCl ≥ 50، و120 ساعة إذا 30–49، ولا تخدير محوري إذا < 30'],
+ ['أسبرين ≤ 200 mg يومياً','لا يُوقف','الجرعة المعتادة','—'],
+ ['كلوبيدوغريل','5–7 أيام','جرعة 75 mg مباشرة بعد الوخز أو السحب','5–7 أيام'],
+ ['براسوغريل','7 أيام','24 ساعة','7–10 أيام'],
+ ['تيكاغريلور','5 أيام','24 ساعة','5 أيام']
+];
+function acInit(){
+  $('ac-rows').innerHTML=AC.map(r=>'<tr><td>'+r[0]+'</td><td class="fs-t" style="white-space:normal" data-l="قبل: ">'+r[1]+'</td><td data-l="بعد: ">'+r[2]+'</td><td class="cmt" data-l="ASRA 2025: ">'+r[3]+'</td></tr>').join('');
+}
+// ---------- Paediatrics ----------
+const PD_EM=[
+ ['Adrenaline (arrest)','أدرينالين في توقف القلب',10,'mcg',1000,'0.1 mL/kg من 1:10,000. كل 3–5 دقائق.','violet'],
+ ['Amiodarone','أميودارون',5,'mg',300,'بعد الصدمة الثالثة، وتُكرر مرة بعد الخامسة (الحد 150 mg).','grey'],
+ ['Defibrillation','الصدمة الكهربائية',4,'J',360,'تُصعَّد حتى 8 J/kg في الرجفان المعاند. التقويم المتزامن 1 ثم 2 J/kg.','grey'],
+ ['Atropine','أتروبين',20,'mcg',600,'لبطء القلب الناتج عن المنبه المبهمي.','green'],
+ ['Fluid bolus','بلعة سوائل',10,'mL',null,'محلول متوازن أو 0.9% saline، ثم أعد التقييم.','grey'],
+ ['Glucose 10%','غلوكوز 10%',2,'mL',null,'لنقص السكر المؤكد، ثم أعد القياس.','grey'],
+ ['Lorazepam','لورازيبام (نوبة صرع)',0.1,'mg',4,'وريدي، يُكرر مرة بعد 10 دقائق.','orange'],
+ ['Midazolam buccal','ميدازولام بالفم أو الأنف',0.3,'mg',10,'إذا لم يتوفر الوريد.','orange'],
+ ['Lipid 20%','مستحلب الدهون 20% (LAST)',1.5,'mL',null,'بلعة، ثم 0.25 mL/kg/min. الحد نحو 12 mL/kg.','grey']
+];
+const PD_AN=[
+ ['Propofol','بروبوفول',2.5,3.5,'mg',null,'الرضّع يحتاجون جرعة أعلى لكل kg.','yellow'],
+ ['Ketamine IV','كيتامين وريدي',1,2,'mg',null,'العضلي 4–5 mg/kg للتحريض.','yellow'],
+ ['Fentanyl','فنتانيل',1,2,'mcg',null,'خفّض عند حديثي الولادة.','blue'],
+ ['Morphine','مورفين',0.05,0.1,'mg',null,'راقب التنفس، وحذر شديد تحت عمر 6 أشهر.','blue'],
+ ['Suxamethonium IV','سكسينيل كولين وريدي',1,2,'mg',null,'الرضّع أقل من سنة 2 mg/kg. أعطِ أتروبين مسبقاً للرضّع.','red'],
+ ['Suxamethonium IM','سكسينيل كولين عضلي',4,4,'mg',150,'للتشنج الحنجري دون وريد.','red'],
+ ['Rocuronium','روكورونيوم',0.6,1.2,'mg',null,'1.2 mg/kg للتحريض السريع.','red'],
+ ['Sugammadex','سوغامادكس',2,4,'mg',null,'حسب عمق الإرخاء. ترخيص الأعمار الصغيرة يختلف، راجع النشرة.','red-s'],
+ ['Neostigmine','نيوستيغمين',0.03,0.07,'mg',5,'مع أتروبين 0.02 mg/kg أو غليكوبيرولات 0.01 mg/kg.','red-s'],
+ ['Ondansetron','أوندانسيترون',0.1,0.1,'mg',4,'Gan 2020: 0.05–0.1 mg/kg.','salmon'],
+ ['Dexamethasone','ديكساميثازون',0.15,0.15,'mg',5,'وقاية الغثيان (Gan 2020).','salmon'],
+ ['Paracetamol IV','باراسيتامول وريدي',null,null,'mg',1000,'≤ 10 kg: 7.5 mg/kg (أقصى 30 mg/kg/يوم). أكثر من 10 kg: 15 mg/kg (أقصى 60 mg/kg/يوم).','salmon'],
+ ['Ibuprofen (oral)','إيبوبروفين فموي',10,10,'mg',400,'فوق 3 أشهر، كل 6–8 ساعات.','salmon']
+];
+let PW=NaN;
+function peds(){
+  const y=Math.max(0,num('pd-y')||0),m=Math.max(0,Math.min(11,num('pd-m')||0)),meas=num('pd-w');
+  const age=y+m/12, months=y*12+m;
+  let est=months<12?0.5*months+4:age<6?2*age+8:3*age+7;
+  if(y>12)est=NaN;
+  const w=meas>0?meas:est;PW=w;
+  $('pd-wt').textContent=isFinite(w)?fmt(w,1)+' kg':'أدخل الوزن';
+  $('pd-wsrc').textContent=meas>0?'مقاس':(y>12?'لا يُقدَّر فوق 12 سنة: أدخل الوزن':'تقدير APLS');
+  const r=x=>Math.round(x*2)/2;
+  if(months<1){$('pd-ettc').textContent='3.0';$('pd-ettc-s').textContent='حديث الولادة المكتمل';$('pd-ettu').textContent='3.0–3.5';$('pd-depth').textContent=isFinite(w)?fmt(w+6,1)+' cm':'–';$('pd-depth-s').textContent='الوزن (kg) + 6 عند الشفة';}
+  else if(months<12){$('pd-ettc').textContent='3.0–3.5';$('pd-ettc-s').textContent='الرضيع';$('pd-ettu').textContent='3.5–4.0';$('pd-depth').textContent='10–11 cm';$('pd-depth-s').textContent='تقريبي، أكّد بالسماعة';}
+  else{$('pd-ettc').textContent=fmt(r(age/4+3.5),1);$('pd-ettc-s').textContent='العمر/4 + 3.5';$('pd-ettu').textContent=fmt(r(age/4+4),1);$('pd-depth').textContent=fmt(age/2+12,1)+' / '+fmt(age/2+15,1)+' cm';$('pd-depth-s').textContent='فموي / أنفي';}
+  const lma=!isFinite(w)?'–':w<5?'1':w<10?'1.5':w<20?'2':w<30?'2.5':w<50?'3':w<70?'4':'5';
+  $('pd-lma').textContent=lma;
+  const mt=!isFinite(w)?NaN:w<=10?4*w:w<=20?40+2*(w-10):60+(w-20);
+  $('pd-maint').textContent=fmt(mt,0)+' mL/h';
+  const ebvk=months<1?85:months<12?80:75;
+  $('pd-ebv').textContent=fmt(ebvk*w,0)+' mL';$('pd-ebv-s').textContent=ebvk+' mL/kg '+(months<1?'(حديث الولادة)':months<12?'(رضيع)':'(طفل)');
+  const cell=(lo,hi,u,max)=>{if(!isFinite(w))return '–';let a=lo*w,b=hi*w;if(max){a=Math.min(a,max);b=Math.min(b,max);}return (lo===hi?fmt(a):fmt(a)+' – '+fmt(b))+' '+u;};
+  $('pd-emrows').innerHTML=PD_EM.map(d=>'<tr><td><div class="drug"><span class="chip '+d[6]+'"></span><span class="dn">'+d[0]+'<small>'+d[1]+'</small></span></div></td><td><span class="num">'+d[2]+' '+d[3]+'/kg</span></td><td><span class="num">'+(d[4]?d[4]+' '+d[3]:'—')+'</span></td><td><span class="res">'+cell(d[2],d[2],d[3],d[4])+'</span></td><td class="cmt">'+d[5]+'</td></tr>').join('');
+  $('pd-anrows').innerHTML=PD_AN.map(d=>{
+    let per,res;
+    if(d[0]==='Paracetamol IV'){const k=w<=10?7.5:15;per=k+' mg/kg';res=isFinite(w)?fmt(Math.min(k*w,1000))+' mg':'–';}
+    else{per=(d[2]===d[3]?d[2]:d[2]+' – '+d[3])+' '+d[4]+'/kg';res=cell(d[2],d[3],d[4],d[5]);}
+    return '<tr><td><div class="drug"><span class="chip '+d[7]+'"></span><span class="dn">'+d[0]+'<small>'+d[1]+'</small></span></div></td><td><span class="num">'+per+'</span></td><td><span class="num">'+(d[5]?d[5]+' '+d[4]:'—')+'</span></td><td><span class="res">'+res+'</span></td><td class="cmt">'+d[6]+'</td></tr>';}).join('');
+  const im=months<6?'100–150 mcg (0.1–0.15 mL)':age<6?'150 mcg (0.15 mL)':age<12?'300 mcg (0.3 mL)':'500 mcg (0.5 mL)';
+  $('pd-anaph').innerHTML='التأق: أدرينالين عضلي 1:1,000 حسب العمر <span class="dose">'+im+'</span> ، يُكرر بعد 5 دقائق. المصدر: Resuscitation Council UK Paediatric emergency algorithms (2024).';
+}
+// ---------- Calculators ----------
+function calc(){
+  // blood loss
+  const male=P.sex==='m',ob=P.bmi>=30;
+  const ebvk=ob?70/Math.sqrt(P.bmi/22):(male?70:65);
+  const ebv=ebvk*P.tbw,hi=num('abl-hi'),hf=num('abl-hf');
+  $('abl-ebv').textContent=fmt(ebv,0)+' mL';
+  $('abl-ebv-s').textContent=fmt(ebvk,1)+' mL/kg × '+fmt(P.tbw,1)+' kg'+(ob?' (Lemmens)':'');
+  const abl=hi>hf&&hf>0?ebv*(hi-hf)/((hi+hf)/2):NaN;
+  $('abl-out').textContent=isFinite(abl)?fmt(abl,0)+' mL':'–';
+  // ventilation
+  const pbw=P.ibw;
+  $('v-pbw').textContent=fmt(pbw,1)+' kg';$('v-6').textContent=fmt(6*pbw,0)+' mL';$('v-8').textContent=fmt(8*pbw,0)+' mL';
+  // CrCl
+  let cr=num('cg-cr');if($('cg-u').value==='umol')cr=cr/88.4;
+  const cg=wt=>(140-P.age)*wt*(P.sex==='f'?0.85:1)/(72*cr);
+  const recW=ob?P.abw:Math.min(P.tbw,P.ibw),recK=ob?'ABW':(P.tbw<P.ibw?'TBW':'IBW');
+  const crcl=cg(recW);
+  $('cg-rec').textContent=fmt(crcl,0)+' mL/min';$('cg-rec-s').textContent='على '+recK+' '+fmt(recW,1)+' kg';
+  $('cg-tbw').textContent=fmt(cg(P.tbw),0)+' mL/min';$('cg-ibw').textContent=fmt(cg(P.ibw),0)+' mL/min';
+  if($('ac-crcl'))$('ac-crcl').innerHTML=isFinite(crcl)&&cr>0?'CrCl المحسوب لمريضك الآن (من قسم الحاسبات): <b class="num">'+fmt(crcl,0)+' mL/min</b>'+(crcl<30?' ، أقل من 30: استخدم الفواصل الأطول في الجدول.':crcl<50?' ، أقل من 50: انتبه لفواصل الدابيغاتران والفوندابارينوكس.':''):'';
+  abg();
+}
+function abg(){
+  const k=$('g-u').value==='kpa'?7.50062:1;
+  const ph=num('g-ph'),co2=num('g-co2')*k,h=num('g-hco3'),na=num('g-na'),cl=num('g-cl'),alb=num('g-alb'),po2=num('g-po2')*k,fio=num('g-fio2')/100,patm=num('g-patm');
+  const o=[],bad=x=>o.push('<li class="bad">'+x+'</li>'),ok=x=>o.push('<li>'+x+'</li>');
+  if(!(ph>6.5&&ph<8&&co2>0&&h>0)){$('g-out').innerHTML='<li>أدخل pH وPaCO₂ وHCO₃.</li>';return;}
+  const f=x=>fmt(x,1);
+  let prim='';
+  if(ph<7.35){ok('حماض الدم (pH '+ph+').');prim=h<22&&co2<=45?'met-acid':co2>45&&h>=22?'resp-acid':(h<22&&co2>45?'mixed-acid':'');}
+  else if(ph>7.45){ok('قلاء الدم (pH '+ph+').');prim=h>26&&co2>=35?'met-alk':co2<35&&h<=26?'resp-alk':(h>26&&co2<35?'mixed-alk':'');}
+  else{ok('pH طبيعي.'+((co2>45||co2<35||h<22||h>26)?' مع قيم شاذة: يُحتمل اضطراب مختلط أو معوَّض تماماً.':''));}
+  if(prim==='met-acid'){const e=1.5*h+8;bad('حماض أيضي أولي.');ok('PaCO₂ المتوقع (Winter) = '+f(e-2)+' – '+f(e+2)+' mmHg، والمقاس '+f(co2)+(co2>e+2?' : حماض تنفسي مرافق.':co2<e-2?' : قلاء تنفسي مرافق.':' : تعويض مناسب.'));}
+  if(prim==='met-alk'){const e=0.7*h+21;bad('قلاء أيضي أولي.');ok('PaCO₂ المتوقع = '+f(e-2)+' – '+f(e+2)+' mmHg، والمقاس '+f(co2)+(co2>e+2?' : حماض تنفسي مرافق.':co2<e-2?' : قلاء تنفسي مرافق.':' : تعويض مناسب.'));}
+  if(prim==='resp-acid'){const d=(co2-40)/10;bad('حماض تنفسي أولي.');ok('HCO₃ المتوقع: حاد '+f(24+d)+' ، مزمن '+f(24+3.5*d)+' mmol/L، والمقاس '+f(h)+(h<24+d-2?' : حماض أيضي مرافق.':h>24+3.5*d+2?' : قلاء أيضي مرافق.':h<24+2.5*d?' : أقرب للحاد.':' : أقرب للمزمن.'));}
+  if(prim==='resp-alk'){const d=(40-co2)/10;bad('قلاء تنفسي أولي.');ok('HCO₃ المتوقع: حاد '+f(24-2*d)+' ، مزمن '+f(24-5*d)+' mmol/L، والمقاس '+f(h)+(h>24-2*d+2?' : قلاء أيضي مرافق.':h<24-5*d-2?' : حماض أيضي مرافق.':h>24-3.5*d?' : أقرب للحاد.':' : أقرب للمزمن.'));}
+  if(prim==='mixed-acid')bad('حماض مختلط: أيضي وتنفسي معاً.');
+  if(prim==='mixed-alk')bad('قلاء مختلط: أيضي وتنفسي معاً.');
+  if(na>0&&cl>0){
+    const ag=na-(cl+h),agc=ag+0.25*(40-(alb>0?alb:40));
+    const hag=agc>12;
+    (hag?bad:ok)('فجوة الأنيونات '+f(ag)+(alb>0&&alb!==40?' ، المصححة للألبومين '+f(agc):'')+(hag?' : مرتفعة (فكّر في الحماض اللبني، الكيتوني، الفشل الكلوي، السموم: GOLDMARK).':' : طبيعية.'));
+    if(hag&&h<24){const dr=(agc-12)/(24-h);ok('نسبة دلتا = '+fmt(dr,2)+(dr<0.4?' : حماض بفجوة طبيعية (فرط الكلور) غالب.':dr<0.8?' : حماض مختلط بفجوة مرتفعة وطبيعية.':dr<=2?' : حماض بفجوة مرتفعة صافٍ.':' : قلاء أيضي مرافق أو حماض تنفسي مزمن.'));}
+    if(!hag&&h<22)ok('حماض بفجوة طبيعية: فقد البيكربونات من الأمعاء، الحماض الأنبوبي الكلوي، أو الإكثار من السالين.');
+  }
+  if(po2>0&&fio>0.2&&patm>0){
+    const pao2=fio*(patm-47)-co2/0.8,aa=pao2-po2,pf=po2/fio;
+    ok('PAO₂ المحسوب '+f(pao2)+' mmHg، والممال A–a = '+f(aa)+' mmHg.');
+    (pf<=300?bad:ok)('P/F = '+fmt(pf,0)+(pf<=100?' : شديد (≤ 100).':pf<=200?' : متوسط (100–200).':pf<=300?' : خفيف (200–300).':' : مقبول.')+(pf<=300?' مع PEEP ≥ 5 وارتشاحات ثنائية يطابق ARDS حسب برلين.':''));
+  }
+  $('g-out').innerHTML=o.join('');
+}
 // ---------- Routing ----------
 function route(){
-  const v=['doses','preop','crisis','airway','fasting'].includes(location.hash.slice(1))?location.hash.slice(1):'doses';
+  const v=['doses','preop','crisis','airway','fasting','peds','calc'].includes(location.hash.slice(1))?location.hash.slice(1):'doses';
   document.querySelectorAll('[data-view]').forEach(e=>e.hidden=e.dataset.view!==v);
   document.querySelectorAll('[data-tab]').forEach(a=>a.setAttribute('aria-selected',a.dataset.tab===v));
 }
 window.addEventListener('hashchange',()=>{route();if(innerWidth<=640)scrollTo(0,0)});
-function all(){weights();rows(IND,'t-ind');rows(NMB,'t-nmb');la();inf();preop();cards();awPrep();}
-laInit();infInit();preopInit();awInit();fsInit();route();
+function all(){weights();rows(IND,'t-ind');rows(NMB,'t-nmb');adj();la();inf();preop();cards();awPrep();calc();}
+laInit();infInit();preopInit();awInit();macInit();fsInit();acInit();route();
 ['age','sex','ht','wt','asa-e','mets','la-epi','la-conc','la-vol','i-conc','i-dose','i-w'].forEach(id=>$(id).addEventListener('input',all));
+$('view-peds').addEventListener('input',peds);peds();
+$('view-calc').addEventListener('input',calc);
 $('la-drug').addEventListener('input',()=>{laConc();all();});
 $('i-drug').addEventListener('input',()=>{infPreset();all();});
 all();
